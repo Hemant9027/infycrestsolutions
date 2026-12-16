@@ -14,6 +14,7 @@ import {
   Star,
 } from "lucide-react";
 import type { Product, ProductProjectType } from "@/lib/products";
+import { exumaYachtClubProject } from "@/data/real-world-projects";
 
 const reviewPools: Record<string, string[]> = {
   hospitality: [
@@ -59,8 +60,12 @@ const socialMediaProject: Product = {
     "Social media handling to build a consistent and engaging online presence.",
   imageUrl: "/Featured-Work-5.webp",
   liveUrl: "https://www.instagram.com/th.jayant_rana/",
-  technologies: [],
-  features: [],
+  technologies: ["Instagram", "Content Creation", "Social Media Strategy"],
+  features: [
+    "Platform-native social content",
+    "Consistent brand presentation",
+    "Audience-focused storytelling",
+  ],
   visible: true,
   featured: true,
   testimonial:
@@ -69,6 +74,27 @@ const socialMediaProject: Product = {
   clientName: "Jayant Rana",
   clientRole: "Owner",
   displayOrder: 3,
+};
+
+const bellaSnowballProject: Product = {
+  name: "Bella Snowball Social Media",
+  slug: "bella-snowball-social-media",
+  category: "Social Media",
+  projectType: "real-world",
+  description: "A social media handling project for Bella Snowball.",
+  shortDescription: "Social media handling for Bella Snowball.",
+  imageUrl: "/Featured-work-7.png",
+  liveUrl: "https://www.instagram.com/bella_snowballl/",
+  technologies: ["Instagram", "Content Creation", "Social Media Strategy"],
+  features: [
+    "Platform-native social content",
+    "Consistent brand presentation",
+    "Audience-focused storytelling",
+  ],
+  visible: true,
+  featured: true,
+  hasCaseStudy: false,
+  displayOrder: 5,
 };
 
 function getReview(product: Product) {
@@ -152,13 +178,25 @@ export default function ProductsGrid({
           `/api/products?projectType=${projectType}`,
         );
         if (response.ok) {
-          const data = await response.json();
+          const data: Product[] = await response.json();
+          const fallbackProjects = [
+            socialMediaProject,
+            exumaYachtClubProject,
+            bellaSnowballProject,
+          ];
           setProducts(
-            projectType === "real-world" &&
-              !data.some(
-                (product: Product) => product.slug === socialMediaProject.slug,
-              )
-              ? [...data, socialMediaProject]
+            projectType === "real-world"
+              ? [
+                  ...data.map((product) =>
+                    product.slug === exumaYachtClubProject.slug
+                      ? { ...product, hasCaseStudy: true }
+                      : product,
+                  ),
+                  ...fallbackProjects.filter(
+                    (fallback) =>
+                      !data.some((product) => product.slug === fallback.slug),
+                  ),
+                ]
               : data,
           );
         } else {
@@ -224,6 +262,9 @@ export default function ProductsGrid({
     return result.sort((first, second) => {
       if (sort === "name") return first.name.localeCompare(second.name);
       if (sort === "rating") return (second.rating ?? 0) - (first.rating ?? 0);
+      const firstIsExuma = first.slug === exumaYachtClubProject.slug;
+      const secondIsExuma = second.slug === exumaYachtClubProject.slug;
+      if (firstIsExuma !== secondIsExuma) return firstIsExuma ? -1 : 1;
       return first.displayOrder - second.displayOrder;
     });
   }, [
@@ -486,24 +527,50 @@ export default function ProductsGrid({
                     </div>
                   )}
 
-                  <div className="mt-4 grid grid-cols-2 gap-2 border-t border-neutral-100 pt-4">
-                    <Link
-                      href={`/products/${product.slug}`}
-                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-neutral-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
-                    >
-                      View Project{" "}
-                      <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                    </Link>
-                    {product.liveUrl && (
+                  <div
+                    className={`mt-4 grid gap-2 border-t border-neutral-100 pt-4 ${
+                      product.hasCaseStudy === false
+                        ? "grid-cols-1"
+                        : "grid-cols-2"
+                    }`}
+                  >
+                    {product.hasCaseStudy === false ? (
                       <a
                         href={product.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-neutral-300 px-3.5 py-2 text-xs font-semibold text-neutral-700 transition-colors hover:border-neutral-950 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                        className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-neutral-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
                       >
                         Visit Website{" "}
                         <ExternalLink className="size-3.5" aria-hidden="true" />
                       </a>
+                    ) : (
+                      <>
+                        <Link
+                          href={`/products/${product.slug}`}
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-neutral-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-neutral-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                        >
+                          View Project{" "}
+                          <ArrowUpRight
+                            className="size-3.5"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                        {product.liveUrl && (
+                          <a
+                            href={product.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-neutral-300 px-3.5 py-2 text-xs font-semibold text-neutral-700 transition-colors hover:border-neutral-950 hover:text-neutral-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                          >
+                            Visit Website{" "}
+                            <ExternalLink
+                              className="size-3.5"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        )}
+                      </>
                     )}
                   </div>
                 </div>

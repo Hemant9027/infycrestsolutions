@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/products";
+import { exumaYachtClubProject } from "@/data/real-world-projects";
 import Reveal, { Eyebrow } from "./Reveal";
 
 export default function FeaturedWork() {
@@ -17,7 +18,12 @@ export default function FeaturedWork() {
           throw new Error(`Failed to fetch projects: ${response.status}`);
         return response.json();
       })
-      .then((data: Product[]) => setProjects(data.slice(0, 3)))
+      .then((data: Product[]) => {
+        const otherProjects = data.filter(
+          (project) => project.slug !== exumaYachtClubProject.slug,
+        );
+        setProjects([exumaYachtClubProject, ...otherProjects].slice(0, 3));
+      })
       .catch((error: unknown) =>
         console.error("Error fetching featured projects:", error),
       );

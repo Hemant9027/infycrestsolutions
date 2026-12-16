@@ -391,7 +391,7 @@ export default async function ProductDetailPage({ params }: Props) {
 
         <section className="mx-auto max-w-6xl px-5 pb-10 pt-28 sm:px-8 sm:pt-32 lg:px-10">
           <Link
-            href="/products"
+            href="/work"
             className="inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.18em] text-neutral-500 transition-colors hover:text-neutral-900"
           >
             <ArrowLeft className="size-4" /> Back to Work
@@ -442,7 +442,7 @@ export default async function ProductDetailPage({ params }: Props) {
                   }}
                 />
                 <Link
-                  href="/products"
+                  href="/work"
                   className="inline-flex items-center justify-center rounded-full border border-neutral-200 bg-white px-6 py-3.5 text-sm font-semibold text-neutral-900 transition-all hover:border-neutral-900 hover:bg-neutral-50"
                 >
                   Back to Work
@@ -805,7 +805,7 @@ export default async function ProductDetailPage({ params }: Props) {
             </div>
 
             <Link
-              href="/products"
+              href="/work"
               className="inline-flex items-center justify-center rounded-full border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-900 transition-colors hover:border-neutral-900"
             >
               All Work
@@ -845,7 +845,7 @@ export default async function ProductDetailPage({ params }: Props) {
                 Start a Project <ArrowUpRight className="size-4" />
               </Link>
               <Link
-                href="/products"
+                href="/work"
                 className="inline-flex items-center justify-center rounded-full border border-neutral-200 px-6 py-3.5 text-sm font-semibold text-neutral-900 transition-colors hover:border-neutral-900"
               >
                 Explore Our Work

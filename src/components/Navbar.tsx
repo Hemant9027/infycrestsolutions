@@ -112,12 +112,6 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2">
             <Link
-              href="/products"
-              className="hidden items-center gap-1.5 rounded-full border border-neutral-900 px-4.5 py-2.5 text-[13.5px] font-medium text-neutral-900 transition-all hover:bg-neutral-900 hover:text-white sm:inline-flex"
-            >
-              Product
-            </Link>
-            <Link
               href="/contact"
               className="hidden items-center gap-1.5 rounded-full bg-neutral-900 px-4.5 py-2.5 text-[13.5px] font-medium text-white transition-all hover:bg-black hover:shadow-[0_8px_20px_rgba(0,0,0,0.18)] sm:inline-flex"
             >
@@ -196,14 +190,6 @@ export default function Navbar() {
               open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
             )}
           >
-            <Link
-              href="/products"
-              onClick={() => setOpen(false)}
-              tabIndex={open ? 0 : -1}
-              className="flex w-full items-center justify-center gap-2 rounded-full border border-neutral-900 px-6 py-4 text-[15px] font-medium text-neutral-900 transition-colors hover:bg-neutral-900 hover:text-white"
-            >
-              Product
-            </Link>
             <Link
               href="/contact"
               tabIndex={open ? 0 : -1}

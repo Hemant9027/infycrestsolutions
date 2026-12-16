@@ -272,7 +272,7 @@ export default async function BlogArticlePage({ params }: Props) {
               Start a Project →
             </Link>
             <Link
-              href="/products"
+              href="/work"
               className="rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white"
             >
               Explore Our Work →

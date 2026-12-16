@@ -10,6 +10,7 @@ The review found no confirmed malicious payload, active redirect, or reputation-
 
 A `localhost` widget script reference appears in the homepage source outside its returned JSX tree. In-memory transpilation indicated that it is not rendered; it is not evidence that visitors load or execute that script.
 
+
 These results do not establish the safety of the deployed website or explain Gridinsoft/Bitdefender's detection. No files were changed during the investigation; this report was created afterward at the user's request.
 
 ## Findings ranked by severity

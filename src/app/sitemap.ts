@@ -69,7 +69,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   for (const [path, priority] of [
-    ["/products", 0.8],
+    ["/work", 0.8],
     ["/templates", 0.8],
     ["/template", 0.7],
     ["/services", 0.8],

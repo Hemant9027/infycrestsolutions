@@ -39,7 +39,7 @@ export const WA_LAUNCHKIT = whatsappUrl(
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "Our Work", href: "/#demos" },
+  { label: "Our Work", href: "/work" },
   { label: "Templates", href: "/templates" },
   { label: "Process", href: "/#process" },
   { label: "Contact", href: "/contact" },

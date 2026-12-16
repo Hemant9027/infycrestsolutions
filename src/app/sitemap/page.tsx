@@ -20,9 +20,9 @@ const corePages = [
     description: "Websites, software and automation",
   },
   {
-    label: "Products",
-    href: "/products",
-    description: "Selected digital work and products",
+    label: "Our Work",
+    href: "/work",
+    description: "Selected real-world projects and creative concepts",
   },
   {
     label: "Templates",
@@ -68,7 +68,7 @@ export default function SitemapPage() {
               Find your way around.
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-7 text-neutral-500 sm:text-lg">
-              Explore our services, products, website demos and resources from
+              Explore our services, projects, website demos and resources from
               one simple index.
             </p>
           </header>

@@ -1,6 +1,7 @@
 import { mongoDb } from "@/lib/mongodb";
 import type { Filter, ObjectId } from "mongodb";
 import { unstable_cache } from "next/cache";
+import { exumaYachtClubProject } from "@/data/real-world-projects";
 
 export type ProductProjectType = "ideal" | "real-world";
 
@@ -25,12 +26,14 @@ export interface Product {
   clientRole?: string;
   clientLabel?: string;
   clientImage?: string;
+  hasCaseStudy?: boolean;
   displayOrder: number;
   createdAt?: Date;
   updatedAt?: Date;
 }
 
 const excludedRealWorldProductNames = ["website expertz"];
+const travelExpertzNamePattern = "^travel\\s*expertz$";
 
 export const products = () => mongoDb.collection<Product>("products");
 
@@ -55,9 +58,17 @@ const getCachedProducts = unstable_cache(
           ],
           $nor: excludedRealWorldProductNames.map((name) => ({
             name: { $regex: `^${name}$`, $options: "i" },
-          })),
+          })).concat({
+            name: { $regex: travelExpertzNamePattern, $options: "i" },
+          }),
         }
-      : { visible: true, projectType }
+      : {
+          visible: true,
+          $or: [
+            { projectType },
+            { name: { $regex: travelExpertzNamePattern, $options: "i" } },
+          ],
+        }
     : { visible: true };
     return collection
     .find(filter, {
@@ -94,7 +105,9 @@ export function getAllProducts(projectType?: ProductProjectType) {
 
 export async function getProductBySlug(slug: string) {
   const collection = products();
-  return collection.findOne({ slug, visible: true });
+  const product = await collection.findOne({ slug, visible: true });
+  if (product) return product;
+  return slug === exumaYachtClubProject.slug ? exumaYachtClubProject : null;
 }
 
 export async function createProduct(data: Omit<Product, "_id" | "createdAt" | "updatedAt">) {
